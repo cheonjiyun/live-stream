@@ -2,7 +2,7 @@ services:
   app:
     build: ./live-stream-back
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       DB_HOST: db
       DB_NAME: ${POSTGRES_DB}
@@ -34,6 +34,11 @@ services:
       - "80:80"
     volumes:
       - ./live-stream-front:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app:
+        condition: service_started
+        restart: true
 
 volumes:
   db-data:

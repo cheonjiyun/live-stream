@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>공지사항</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:640px;margin:0 auto;padding:24px 16px;background:#fff;color:#000;font-family:sans-serif;line-height:1.6;overflow-wrap:anywhere}
+a{color:#000}
+h1{font-size:24px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:12px 0;border-top:1px solid #000}
+time{display:block;font-size:13px}
+#content{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<a id="back" href="/">게임으로 돌아가기</a>
+<h1 id="title">공지사항</h1>
+<p id="message">불러오는 중이에요.</p>
+<ul id="list"></ul>
+<div id="content"></div>
+<script>
+const back = document.getElementById('back');
+const title = document.getElementById('title');
+const message = document.getElementById('message');
+const list = document.getElementById('list');
+const content = document.getElementById('content');
+
+function createTime(value) {
+  const time = document.createElement('time');
+  time.dateTime = value;
+  time.textContent = new Date(value).toLocaleDateString('ko-KR');
+  return time;
+}
+
+async function showList() {
+  const response = await fetch('/api/notices');
+  if (!response.ok) throw new Error(response.status);
+  const notices = await response.json();
+
+  message.textContent = notices.length === 0 ? '아직 공지가 없어요.' : '';
+
+  for (const notice of notices) {
+    const link = document.createElement('a');
+    link.href = '/notices/?id=' + notice.id;
+    link.textContent = notice.title;
+
+    const item = document.createElement('li');
+    item.append(link, createTime(notice.createdAt));
+    list.append(item);
+  }
+}
+
+async function showDetail(id) {
+  back.href = '/notices/';
+  back.textContent = '목록으로 돌아가기';
+
+  const response = await fetch('/api/notices/' + encodeURIComponent(id));
+  if (response.status === 404) {
+    message.textContent = '없는 공지예요.';
+    return;
+  }
+  if (!response.ok) throw new Error(response.status);
+  const notice = await response.json();
+
+  document.title = notice.title;
+  title.textContent = notice.title;
+  message.replaceChildren(createTime(notice.createdAt));
+  content.textContent = notice.content;
+}
+
+const id = new URLSearchParams(location.search).get('id');
+const loading = id ? showDetail(id) : showList();
+loading.catch(() => {
+  message.textContent = '공지를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.';
+});
+</script>
+</body>
+</html>

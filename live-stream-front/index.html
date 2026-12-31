@@ -25,6 +25,8 @@ header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-conte
 #hit{background:#d42f45;color:#fff}.b{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}.b div{display:flex;gap:8px}
 kbd{font:700 14px "Gothic A1",sans-serif;background:var(--soft);border-radius:6px;padding:2px 7px}
 #keys{font-size:15px;line-height:2}
+#notice{display:block;width:fit-content;margin:10px auto 0;padding:8px 12px;color:#fff;opacity:.6;font-size:11px;line-height:1.4;text-decoration:none}
+#notice:hover,#notice:focus-visible{opacity:1}
 </style>
 </head>
 <body>
@@ -34,6 +36,7 @@ kbd{font:700 14px "Gothic A1",sans-serif;background:var(--soft);border-radius:6p
 <section class="bar"><p id="say" role="status"></p>
 <div class="act"><button id="go" class="go"></button><button id="hit">부수기</button></div>
 <div class="b"><p id="keys"><kbd>방향키</kbd> 걷기, 눈덩이 밀기 &nbsp;<kbd>스페이스</kbd> 들기, 올리기 &nbsp;<kbd>X</kbd> 부수기, 던지기</p><div><button id="snd" aria-pressed="true">소리 켬</button><button id="re">새 눈밭</button></div></div></section>
+<a id="notice" href="/notices/">공지사항</a>
 </div>
 <script>
 {
